@@ -111,6 +111,77 @@ test(orchestrator): add turn-taking edge case coverage
 
 ---
 
+## 🎯 Git Commit Conventions (Detailed)
+
+### Commit Message Structure
+
+We follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>): <subject>
+
+[optional body]
+
+[optional footer]
+```
+
+### Types
+
+| Type | Description | Examples |
+|------|-------------|----------|
+| `feat` | New feature | `feat(orchestration): add message router` |
+| `fix` | Bug fix | `fix(api): resolve race condition in scheduler` |
+| `docs` | Documentation only | `docs(readme): update setup instructions` |
+| `style` | Code style changes (no logic change) | `style(api): format imports with ruff` |
+| `refactor` | Code refactor | `refactor(memory): simplify cache layer` |
+| `perf` | Performance improvements | `perf(orchestration): reduce message latency` |
+| `test` | Adding or updating tests | `test(router): add capability routing tests` |
+| `chore` | Build process, auxiliary tools | `chore(deps): upgrade FastAPI to 0.115` |
+| `ci` | CI/CD changes | `ci(github): add test workflow` |
+
+### Scopes
+
+Common scopes for Agora:
+- `adapter` — AI provider adapters
+- `api` — Backend API
+- `web` — Frontend web
+- `orchestration` — Agent orchestration
+- `memory` — Memory system
+- `evolution` — Evolution engine
+- `docs` — Documentation
+- `tests` — Test infrastructure
+- `deploy` — Deployment
+
+### Best Practices
+
+1. **Subject line**: 50 characters or less
+2. **Use imperative mood**: "add" not "added" or "adds"
+3. **Don't end with period**: Subject should not end with `.`
+4. **Body**: Wrap at 72 characters
+5. **Explain what and why**: Not how
+
+### Example Complete Commit
+
+```
+feat(orchestration): add message router with capability-based routing
+
+Implemented MessageRouter class that routes messages to appropriate agents
+based on their declared capabilities. Supports multiple routing strategies:
+
+- CAPABILITY_BASED: Routes to agents with required capability
+- ROUND_ROBIN: Distributes evenly across capable agents
+- LEAST_LOADED: Routes to agent with lowest current load
+
+This enables true multi-agent collaboration where specialized agents
+receive tasks matching their expertise.
+
+Added 8 unit tests covering all routing strategies and error cases.
+
+Closes #123
+```
+
+---
+
 ## ⚖️ Code of Conduct
 
 AGORA is built for the frontier. We expect contributors to:

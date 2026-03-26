@@ -1,0 +1,16 @@
+# Test dependencies
+pytest==8.0.0
+pytest-asyncio==0.23.4
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+httpx==0.28.0  # For testing FastAPI
+faker==22.6.0  # Test data generation
+
+# Code quality
+ruff==0.1.14
+black==24.1.1
+mypy==1.8.0
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.5.3
