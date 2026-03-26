@@ -2,7 +2,7 @@
 builder = "dockerfile"
 
 # ── API Service ───────────────────────────────────────────────────────────────
-# Built from repo root so it can access packages/adapter + packages/orchestrator + packages/memory
+# Built from repo root so it can access packages/
 [[services]]
 name = "agora-api"
 source = "."
@@ -16,6 +16,13 @@ healthcheckPath = "/health"
 healthcheckTimeout = 30
 restartPolicyType = "on-failure"
 restartPolicyMaxRetries = 3
+
+# Environment variables for API
+[services.env]
+APP_NAME = "AGORA"
+DEBUG = "false"
+LOG_LEVEL = "INFO"
+API_CORS_ORIGINS = "https://agora-web.railway.app"
 
 # ── Web Service ───────────────────────────────────────────────────────────────
 # Built from apps/web with standalone Next.js output
@@ -32,3 +39,25 @@ healthcheckPath = "/"
 healthcheckTimeout = 30
 restartPolicyType = "on-failure"
 restartPolicyMaxRetries = 3
+
+# Environment variables for Web
+[services.env]
+NEXT_PUBLIC_API_URL = "https://agora-api.railway.app"
+
+# ── PostgreSQL Database ────────────────────────────────────────────────────────
+[[services]]
+name = "agora-db"
+source = "railway"
+
+[services.database]
+type = "postgres"
+premium = false
+
+# ── Redis Cache ───────────────────────────────────────────────────────────────
+[[services]]
+name = "agora-redis"
+source = "railway"
+
+[services.redis]
+type = "redis"
+premium = false
